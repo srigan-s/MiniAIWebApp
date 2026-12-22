@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef } from 'react';
 import { useUser } from '../contexts/UserContext';
 import WhatIsAI from './lessons/WhatIsAI';
 import AIvsHuman from './lessons/AIvsHuman';
@@ -14,13 +14,14 @@ interface LessonModuleProps {
 
 const LessonModule: React.FC<LessonModuleProps> = ({ lessonId, onComplete }) => {
   const { addXP, completeLesson } = useUser();
-  const [isCompleted, setIsCompleted] = useState(false);
+  // A ref, because onComplete can fire twice before a state update would show up
+  const isCompleted = useRef(false);
 
   const handleLessonComplete = (xpReward: number) => {
-    if (!isCompleted) {
+    if (!isCompleted.current) {
+      isCompleted.current = true;
       addXP(xpReward);
       completeLesson(lessonId);
-      setIsCompleted(true);
       
       // Delay before returning to dashboard to show completion animation
       setTimeout(() => {
