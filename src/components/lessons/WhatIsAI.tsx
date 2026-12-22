@@ -7,7 +7,6 @@ interface WhatIsAIProps {
 
 const WhatIsAI: React.FC<WhatIsAIProps> = ({ onComplete }) => {
   const [currentStep, setCurrentStep] = useState(0);
-  const [quizAnswers, setQuizAnswers] = useState<{[key: number]: string}>({});
   const [showResults, setShowResults] = useState(false);
   const [countdown, setCountdown] = useState(3);
 
@@ -52,7 +51,7 @@ const WhatIsAI: React.FC<WhatIsAIProps> = ({ onComplete }) => {
       content: (
         <div className="space-y-6">
           <h2 className="text-2xl font-bold text-center text-gray-800">Match the AI Examples!</h2>
-          <DragDropQuiz onAnswerChange={(answers) => setQuizAnswers(answers)} />
+          <DragDropQuiz />
         </div>
       )
     }
@@ -122,7 +121,7 @@ const WhatIsAI: React.FC<WhatIsAIProps> = ({ onComplete }) => {
   );
 };
 
-const DragDropQuiz: React.FC<{ onAnswerChange: (answers: {[key: number]: string}) => void }> = ({ onAnswerChange }) => {
+const DragDropQuiz: React.FC = () => {
   const [draggedItem, setDraggedItem] = useState<string | null>(null);
   const [droppedItems, setDroppedItems] = useState<{[key: string]: string}>({});
 
@@ -138,7 +137,7 @@ const DragDropQuiz: React.FC<{ onAnswerChange: (answers: {[key: number]: string}
     { id: 'not-ai', title: 'Not AI 📝', color: 'gray' }
   ];
 
-  const handleDragStart = (e: React.DragEvent, itemId: string) => {
+  const handleDragStart = (itemId: string) => {
     setDraggedItem(itemId);
   };
 
@@ -161,7 +160,7 @@ const DragDropQuiz: React.FC<{ onAnswerChange: (answers: {[key: number]: string}
           <div
             key={item.id}
             draggable
-            onDragStart={(e) => handleDragStart(e, item.id)}
+            onDragStart={() => handleDragStart(item.id)}
             className="bg-white px-4 py-3 rounded-xl shadow-md cursor-move hover:shadow-lg transition-shadow border-2 border-blue-200"
           >
             {item.text}
@@ -184,8 +183,8 @@ const DragDropQuiz: React.FC<{ onAnswerChange: (answers: {[key: number]: string}
             <h3 className="text-lg font-bold mb-3 text-center">{category.title}</h3>
             <div className="space-y-2">
               {Object.entries(droppedItems)
-                .filter(([_, catId]) => catId === category.id)
-                .map(([itemId, _]) => {
+                .filter(([, catId]) => catId === category.id)
+                .map(([itemId]) => {
                   const item = items.find(i => i.id === itemId);
                   const isCorrect = item?.category === category.id;
                   return (

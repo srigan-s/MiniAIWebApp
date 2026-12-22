@@ -2,7 +2,7 @@ import React from 'react';
 import { User } from '../../types';
 
 interface WelcomeProps {
-  onComplete: (data: {}) => void;
+  onComplete: (data: Partial<User>) => void;
   userData: Partial<User>;
 }
 

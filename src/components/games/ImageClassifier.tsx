@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Camera, CheckCircle, ArrowRight } from 'lucide-react';
 
+interface TrainingImage {
+  id: string;
+  emoji: string;
+  category: string;
+  name: string;
+}
+
 interface ImageClassifierProps {
   onComplete: () => void;
 }
@@ -144,7 +151,7 @@ const ImageClassifier: React.FC<ImageClassifierProps> = ({ onComplete }) => {
 };
 
 const ImageTrainingInterface: React.FC<{
-  level: any;
+  level: { images: TrainingImage[]; categories: string[] };
   trainedImages: {[key: string]: string};
   onImageTrained: (imageId: string, category: string) => void;
 }> = ({ level, trainedImages, onImageTrained }) => {
@@ -189,7 +196,7 @@ const ImageTrainingInterface: React.FC<{
       <div className="bg-gray-50 rounded-2xl p-6">
         <h3 className="font-bold text-gray-700 mb-4 text-center">Images to Train</h3>
         <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
-          {level.images.filter(img => !trainedImages[img.id]).map((image: any) => (
+          {level.images.filter(img => !trainedImages[img.id]).map(image => (
             <button
               key={image.id}
               onClick={() => handleImageClick(image.id)}
@@ -208,10 +215,10 @@ const ImageTrainingInterface: React.FC<{
 
       {/* Categories */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {level.categories.map((category: string) => {
+        {level.categories.map(category => {
           const color = getCategoryColor(category);
           const colors = getColorClasses(color);
-          const imagesInCategory = Object.entries(trainedImages).filter(([_, cat]) => cat === category);
+          const imagesInCategory = Object.entries(trainedImages).filter(([, cat]) => cat === category);
           
           return (
             <div
@@ -224,8 +231,8 @@ const ImageTrainingInterface: React.FC<{
               </div>
               
               <div className="space-y-2">
-                {imagesInCategory.map(([imageId, _]) => {
-                  const image = level.images.find((img: any) => img.id === imageId);
+                {imagesInCategory.map(([imageId]) => {
+                  const image = level.images.find(img => img.id === imageId);
                   const isCorrect = image?.category === category;
                   return (
                     <div
@@ -254,7 +261,7 @@ const ImageTrainingInterface: React.FC<{
       {selectedImage && (
         <div className="text-center">
           <p className="text-blue-600 font-medium">
-            Selected: {level.images.find((img: any) => img.id === selectedImage)?.name}. 
+            Selected: {level.images.find(img => img.id === selectedImage)?.name}. 
             Click a category to train the AI! 🎯
           </p>
         </div>

@@ -61,7 +61,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onLogin, onGoToSignup }) => {
         </div>
 
         <div className="relative bg-white/72 backdrop-blur-xl rounded-3xl shadow-[0_0_45px_rgba(16,185,129,0.14)] p-8 border border-emerald-200/70 overflow-hidden animate-rise-in-delay">
-          <div className="absolute inset-0 opacity-35 bg-[linear-gradient(120deg,transparent_0%,#6ee7b7_50%,transparent_100%)] animate-scan"></div>
+          <div className="absolute inset-0 opacity-35 dark:opacity-10 bg-[linear-gradient(120deg,transparent_0%,#6ee7b7_50%,transparent_100%)] animate-scan"></div>
           <form onSubmit={handleSubmit} className="relative space-y-6">
             {error && (
               <div className="bg-rose-50/90 border border-rose-200 rounded-xl p-4 flex items-center space-x-3 text-rose-700">

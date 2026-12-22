@@ -39,7 +39,7 @@ export interface LessonContent {
 
 export interface LessonStep {
   type: 'animation' | 'quiz' | 'game';
-  content: any;
+  content: unknown;
 }
 
 export interface GameState {

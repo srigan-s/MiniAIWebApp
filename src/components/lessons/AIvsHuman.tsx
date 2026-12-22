@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { Eye, CheckCircle, ArrowRight } from 'lucide-react';
 
+interface Difference {
+  id: string;
+  position: { top: string; left: string };
+  description: string;
+}
+
 interface AIvsHumanProps {
   onComplete: () => void;
 }
@@ -142,7 +148,7 @@ const AIvsHuman: React.FC<AIvsHumanProps> = ({ onComplete }) => {
 };
 
 const SpotTheDifferencesGame: React.FC<{
-  differences: any[];
+  differences: Difference[];
   foundDifferences: string[];
   onDifferenceFound: (id: string) => void;
 }> = ({ differences, foundDifferences, onDifferenceFound }) => {

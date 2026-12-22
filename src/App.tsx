@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { User } from './types';
 import { UserProvider } from './contexts/UserContext';
 import { GameProvider } from './contexts/GameContext';
@@ -73,6 +73,10 @@ const FloatingBubbles = () => (
         border: 1px solid rgba(255,255,255,0.5);
         box-shadow: 0 0 24px rgba(16,185,129,0.18);
         animation: bubble-float linear infinite;
+      }
+      .dark .bubble {
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.16), rgba(52,211,153,0.12) 68%, rgba(16,185,129,0.05));
+        border-color: rgba(255,255,255,0.1);
       }
       .bubble-one { left: 3%; width: 140px; height: 140px; animation-duration: 26s; }
       .bubble-two { left: 10%; width: 72px; height: 72px; animation-duration: 20s; animation-delay: 1.5s; }
@@ -191,7 +195,7 @@ function App() {
 
   if (currentView === 'login') {
     return (
-      <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50">
+      <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900">
         <FloatingBubbles />
         <LoginForm 
           onLogin={handleLogin}
@@ -203,7 +207,7 @@ function App() {
 
   if (currentView === 'onboarding') {
     return (
-      <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50">
+      <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900">
         <FloatingBubbles />
 
         <OnboardingFlow onComplete={handleOnboardingComplete} onBackToLogin={handleBackToLoginFromSignup} />
@@ -217,7 +221,7 @@ function App() {
   return (
     <UserProvider initialUser={user}>
       <GameProvider>
-        <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50">
+        <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900">
           <FloatingBubbles />
           <Header onBackToDashboard={handleBackToDashboard} showBackButton={currentView !== 'dashboard'} onLogout={handleLogout} />
           

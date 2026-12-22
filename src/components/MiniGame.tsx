@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useUser } from '../contexts/UserContext';
 import RobotTraining from './games/RobotTraining';
 import DataSorting from './games/DataSorting';
@@ -14,8 +14,13 @@ interface MiniGameProps {
 
 const MiniGame: React.FC<MiniGameProps> = ({ gameId, onComplete }) => {
   const { addXP, completeGame } = useUser();
+  // A ref, because onComplete can fire twice before a state update would show up
+  const isCompleted = useRef(false);
 
   const handleGameComplete = (xpReward: number) => {
+    if (isCompleted.current) return;
+    isCompleted.current = true;
+
     addXP(xpReward);
     completeGame(gameId);
     
