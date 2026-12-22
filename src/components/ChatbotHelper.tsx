@@ -341,7 +341,7 @@ const ChatbotHelper: React.FC<ChatbotHelperProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="rounded-2xl bg-slate-900 p-3 text-white transition-colors hover:bg-slate-800"
+                className="rounded-2xl bg-slate-900 p-3 text-white transition-colors hover:bg-slate-800 dark:bg-cyan-600 dark:hover:bg-cyan-500"
                 aria-label="Send message"
               >
                 <Send className="h-5 w-5" />

@@ -5,6 +5,12 @@
     <link rel="icon" type="image/png" href="/images/favicon-32x32.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MiniAI Learn</title>
+    <script>
+      // Runs before the page draws, so dark mode doesn't flash white first
+      const theme = localStorage.getItem('theme');
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : prefersDark);
+    </script>
   </head>
   <body>
     <div id="root"></div>
