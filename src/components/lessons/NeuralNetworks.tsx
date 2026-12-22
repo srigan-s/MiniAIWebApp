@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Brain, CheckCircle, ArrowRight } from 'lucide-react';
+import { Brain, ArrowRight } from 'lucide-react';
 
 interface NeuralNetworksProps {
   onComplete: () => void;
@@ -162,10 +162,6 @@ const NeuralNetworkBuilder: React.FC<{
     }
   };
 
-  const isConnected = (neuron1: string, neuron2: string) => {
-    return connections.includes(`${neuron1}-${neuron2}`) || connections.includes(`${neuron2}-${neuron1}`);
-  };
-
   return (
     <div className="space-y-6">
       <div className="text-center">
@@ -243,7 +239,7 @@ const NeuralNetworkBuilder: React.FC<{
 
         {/* Connection Lines */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 1 }}>
-          {connections.map((connection, index) => (
+          {connections.map((_, index) => (
             <line
               key={index}
               x1="25%"

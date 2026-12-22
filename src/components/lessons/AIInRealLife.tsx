@@ -207,7 +207,7 @@ const MatchingGame: React.FC<{
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {categories.map(category => {
           const colors = getColorClasses(category.color);
-          const itemsInCategory = Object.entries(matches).filter(([_, catId]) => catId === category.id);
+          const itemsInCategory = Object.entries(matches).filter(([, catId]) => catId === category.id);
           
           return (
             <div
@@ -221,7 +221,7 @@ const MatchingGame: React.FC<{
               </div>
               
               <div className="space-y-1">
-                {itemsInCategory.map(([itemId, _]) => {
+                {itemsInCategory.map(([itemId]) => {
                   const item = items.find(i => i.id === itemId);
                   const isCorrect = item?.category === category.id;
                   return (

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Brain, CheckCircle, ArrowRight } from 'lucide-react';
+import { Brain, ArrowRight } from 'lucide-react';
 
 interface NeuralNetworkBuilderProps {
   onComplete: () => void;

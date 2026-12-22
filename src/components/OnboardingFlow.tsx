@@ -26,6 +26,7 @@ const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBackToLog
         name: data.name || '',
         age: data.age || 0,
         email: data.email || '',
+        password: data.password || '',
         avatar: data.avatar || '🤖',
         parentalConsent: data.parentalConsent || false,
         xp: 0,
